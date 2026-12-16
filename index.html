@@ -209,6 +209,8 @@
   }
   .site-footer > * { min-width: 0; }
   .footer-links { display: flex; flex-wrap: wrap; gap: 16px; }
+  .institution-brand { display: block; flex-basis: 100%; padding: 12px 0 24px; text-decoration: none; }
+  .institution-logo { display: block; width: 360px; max-width: 100%; height: auto; margin: 0; }
   @media (max-width: 1240px) { .site-footer { margin-inline: var(--inset); } }
 
   @media (max-width: 820px) {
@@ -244,6 +246,8 @@
     .facts dt { padding-bottom: 0; border-bottom: 0; }
     .facts dd { padding-top: 2px; }
     .site-footer { margin-top: 52px; }
+    .institution-logo { width: 280px; }
+    .institution-brand { padding: 8px 0 20px; }
   }
   @media (forced-colors: active) {
     .nav-label::before, .nav-label::after, .part::before, .card::before { display: none; }
@@ -474,8 +478,12 @@
 </div>
 
 <footer class="site-footer">
+  <a class="institution-brand" href="https://cims.nyu.edu/" aria-label="NYU Courant Institute">
+    <img class="institution-logo" src="assets/nyu-courant-color.png" alt="NYU Courant" width="1913" height="347" loading="lazy" decoding="async">
+  </a>
   <span>Mathematics in the Age of AI · Centre de Recerca Matemàtica · December 2026</span>
   <div class="footer-links">
+    <a href="https://maic.courant.nyu.edu/">Mathematics and AI at Courant (MAIC) ↗</a>
     <a href="https://www.crm.cat/mathematics-in-the-age-of-ai/">CRM event page ↗</a>
     <a href="#top">Back to top ↑</a>
   </div>
