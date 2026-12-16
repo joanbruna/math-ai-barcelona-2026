@@ -5,104 +5,171 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mathematics in the Age of AI · CRM Barcelona, December 2026</title>
 <meta name="description" content="Mathematics in the Age of AI: a BGSMath course at the Centre de Recerca Matemàtica, Bellaterra (Barcelona), 17–22 December 2026, taught by Joan Bruna and Jaume de Dios Pont. Schedule, syllabus, lecture notes and slides.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;650;700&amp;family=Roboto:wght@400;500;600;700&amp;family=Source+Serif+4:ital,opsz,wght@1,60,450&amp;display=swap" rel="stylesheet">
 <style>
   :root {
-    --paper: #fbfaf6;
-    --ink: #1d2126;
-    --muted: #5d6670;
-    --rule: #e3e0d6;
-    --teal: #0f766e;
-    --teal-soft: #e3f1ef;
-    --purple: #5b3a8e;
-    --purple-soft: #eee8f6;
-    --sand: #f4efe2;
-    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
-    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --paper: #f6f5f5;
+    --ink: #151d39;
+    --muted: #50586a;
+    --rule: #d3d7da;
+    --accent: #354765;
+    --heading: Montserrat, "Avenir Next", Helvetica, Arial, sans-serif;
+    --body: Roboto, "Helvetica Neue", Arial, sans-serif;
+    --serif: "Source Serif 4", Georgia, serif;
   }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0;
-    background: var(--paper);
-    color: var(--ink);
-    font: 18px/1.6 var(--serif);
-    -webkit-font-smoothing: antialiased;
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.6 var(--body); }
+  .wrap { width: min(1120px, 88%); margin-inline: auto; }
+  a { color: var(--accent); text-underline-offset: 0.22em; }
+  a:hover { text-decoration-thickness: 2px; }
+  a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+  h1, h2, h3, p, dl, dd { margin: 0; }
+  h1, h2, h3 { font-family: var(--heading); text-wrap: balance; }
+
+  /* Course masthead */
+  .hero {
+    position: relative;
+    isolation: isolate;
+    color: #fff;
+    background: #161d33;
   }
-  a { color: var(--teal); text-underline-offset: 0.18em; }
-  a:hover { color: var(--purple); }
-  .wrap { max-width: 880px; margin: 0 auto; padding: 0 24px; }
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: url("chalkboard.jpg") center / cover no-repeat;
+    mix-blend-mode: luminosity;
+  }
+  .hero .wrap { padding-block: clamp(42px, 4.5vw, 72px); }
+  h1 { margin-bottom: 24px; font-size: clamp(54px, 6vw, 88px); font-weight: 650; line-height: 1.02; letter-spacing: -0.055em; }
+  .speakers { font-size: clamp(18px, 1.65vw, 24px); font-weight: 500; }
+  .speakers em { padding-inline: 3px; font: italic 450 1.1em var(--serif); }
+  .meta { margin-top: 22px; color: #e4e8f4; font-size: 16px; }
+  .meta strong { display: block; font-weight: 600; color: #fff; }
 
-  /* Header */
-  header.hero { border-bottom: 1px solid var(--rule); background: linear-gradient(180deg, #f6f3ea 0%, var(--paper) 100%); }
-  .hero .wrap { padding-top: 56px; padding-bottom: 40px; }
-  .kicker { font: 600 13px/1.4 var(--sans); letter-spacing: 0.12em; text-transform: uppercase; color: var(--teal); margin: 0 0 14px; }
-  h1 { font-weight: 600; font-size: clamp(36px, 6vw, 56px); line-height: 1.08; letter-spacing: -0.01em; margin: 0 0 18px; }
-  .meta { font: 16px/1.6 var(--sans); color: var(--muted); margin: 0; }
-  .meta strong { color: var(--ink); font-weight: 600; }
-  .people { display: flex; flex-wrap: wrap; gap: 12px 36px; margin: 26px 0 0; padding: 0; list-style: none; }
-  .people li { font: 16px/1.45 var(--sans); }
-  .people .name { display: block; font: 600 19px/1.3 var(--serif); color: var(--ink); }
-  .people .aff { color: var(--muted); font-size: 14.5px; }
-  .art { display: block; width: 100%; height: auto; margin: 34px 0 0; }
+  nav { position: sticky; top: 0; z-index: 1; background: var(--paper); border-bottom: 1px solid var(--rule); }
+  nav .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px clamp(18px, 2.4vw, 36px); padding-block: 17px; }
+  nav a { font: 600 15px/1.5 var(--body); color: var(--ink); text-decoration: none; }
+  nav a:hover, nav a:focus-visible { color: var(--accent); text-decoration: underline; }
+  nav .external { margin-left: auto; }
 
-  nav.toc { position: sticky; top: 0; z-index: 5; background: rgba(251, 250, 246, 0.94); backdrop-filter: blur(6px); border-bottom: 1px solid var(--rule); }
-  nav.toc .wrap { display: flex; gap: 26px; overflow-x: auto; padding-top: 12px; padding-bottom: 12px; }
-  nav.toc a { font: 500 14.5px/1 var(--sans); color: var(--muted); text-decoration: none; white-space: nowrap; }
-  nav.toc a:hover { color: var(--teal); }
+  /* Programme */
+  main section { padding-block: clamp(42px, 5vw, 70px); scroll-margin-top: 58px; }
+  main section + section { border-top: 1px solid var(--rule); }
+  h2 { font-size: clamp(29px, 3.2vw, 40px); font-weight: 650; line-height: 1.15; letter-spacing: -0.04em; }
+  h3 { font-weight: 650; font-size: 20px; letter-spacing: -0.02em; line-height: 1.4; }
+  .lede, .sub, .info, .lecturer { color: var(--muted); }
+  .lede { margin-top: 10px; }
+  .split { display: grid; grid-template-columns: 26% minmax(0, 1fr); gap: 4%; }
+  .split .lede { max-width: 25ch; font-size: 16px; }
+  .overview h3 + p { margin-top: 4px; }
+  .overview p + p { margin-top: 14px; }
+  .overview p + h3 { margin-top: 32px; }
+  .sub { font-size: 15px; }
 
-  main section { padding: 56px 0 8px; }
-  h2 { font-size: 30px; font-weight: 600; margin: 0 0 6px; letter-spacing: -0.005em; }
-  .lede { color: var(--muted); font: 16px/1.6 var(--sans); margin: 0 0 26px; }
-  p { margin: 0 0 16px; }
+  /* One row per teaching day, with times repeated in each session on small screens. */
+  .schedule-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px 24px; margin-bottom: 28px; }
+  .schedule-heading p { font-size: 15px; color: var(--muted); }
+  table { width: 100%; border-collapse: collapse; table-layout: fixed; text-align: left; }
+  tr { background: #fff; }
+  th, td { text-align: left; vertical-align: top; padding: 20px 24px; border: 1px solid #dedfe2; }
+  th:first-child { width: 23%; }
+  thead th { padding-block: 15px; font: 600 16px/1.35 var(--body); font-variant-numeric: tabular-nums; border-bottom: 2px solid var(--rule); }
+  tbody th { font: 650 16px/1.5 var(--heading); }
+  tbody th span, .lecturer { display: block; font: 400 15px/1.5 var(--body); color: var(--muted); margin-top: 4px; }
+  td { line-height: 1.4; }
+  td strong { font-weight: 600; }
+  .time { display: none; }
+  .bring { display: block; margin-top: 5px; font-size: 15px; font-weight: 600; color: var(--accent); }
 
-  /* Schedule */
-  .days { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-  .day { background: #fff; border: 1px solid var(--rule); border-radius: 10px; padding: 18px 20px 8px; }
-  .day h3 { font: 600 15px/1.3 var(--sans); margin: 0 0 12px; color: var(--ink); }
-  .day h3 span { color: var(--muted); font-weight: 400; }
-  .slot { display: grid; grid-template-columns: 104px 1fr; gap: 10px; padding: 10px 0 12px; border-top: 1px solid var(--rule); }
-  .time { font: 500 14px/1.5 var(--sans); color: var(--muted); font-variant-numeric: tabular-nums; }
-  .who { font: 600 15.5px/1.4 var(--sans); }
-  .who .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 7px; vertical-align: 1px; }
-  .jb .dot { background: var(--teal); }
-  .jd .dot { background: var(--purple); }
-  .what { font-size: 16px; line-height: 1.45; color: var(--ink); margin-top: 3px; }
-  .what.tba { color: var(--muted); font-style: italic; }
-  .where { font: 14.5px/1.6 var(--sans); color: var(--muted); margin-top: 18px; }
+  /* Lecture outlines and reading materials */
+  .part + .part { border-top: 1px solid var(--rule); margin-top: 32px; padding-top: 32px; }
+  .part .tag { margin-bottom: 5px; }
+  .part .sub { margin-top: 5px; }
+  .part h4 { margin: 20px 0 0; font: 600 17px/1.45 var(--body); }
+  .part h4 + ol { margin-top: 6px; }
+  .part ol { margin: 14px 0 0; padding-left: 1.5em; }
+  .part li { padding-left: 5px; margin-block: 4px; }
+  .part li::marker { font-size: 0.9em; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .card {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 4px 20px;
+    align-items: center;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .card + .card { border-top: 1px solid var(--rule); margin-top: 22px; padding-top: 22px; }
+  .card::after { content: "↗"; grid-column: 2; grid-row: 1 / 4; color: var(--accent); font-size: 24px; }
+  .tag { color: var(--accent); font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; }
+  .card .title { font: 650 18px/1.4 var(--heading); letter-spacing: -0.02em; }
+  .card:hover .title { text-decoration: underline; }
+  .card .info { font-size: 15px; }
+  .facts { display: grid; grid-template-columns: 130px 1fr; gap: 12px 20px; }
+  .facts dt { font-weight: 600; }
+  footer { background: var(--ink); color: #fff; font-size: 15px; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-block: 28px; }
+  footer a { color: inherit; }
 
-  /* Syllabus */
-  .part { border-left: 3px solid var(--teal); padding: 2px 0 2px 22px; margin: 0 0 34px; }
-  .part.p3 { border-left-color: var(--purple); }
-  .part h3 { font-size: 21px; font-weight: 600; margin: 0 0 2px; line-height: 1.3; }
-  .part .sub { font: 14.5px/1.5 var(--sans); color: var(--muted); margin: 0 0 12px; }
-  .part ol { margin: 0; padding-left: 1.4em; }
-  .part li { margin: 3px 0; }
-  .part li::marker { color: var(--muted); font-family: var(--sans); font-size: 0.85em; }
-  .note { font: 15px/1.6 var(--sans); color: var(--muted); background: var(--sand); border-radius: 8px; padding: 12px 16px; }
-
-  /* Materials */
-  .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-  a.card { display: flex; flex-direction: column; text-decoration: none; color: var(--ink); background: #fff; border: 1px solid var(--rule); border-radius: 10px; padding: 18px 18px 16px; transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s; }
-  a.card:hover { border-color: var(--teal); transform: translateY(-2px); box-shadow: 0 6px 18px rgba(29, 33, 38, 0.07); color: var(--ink); }
-  .card .tag { font: 600 12px/1 var(--sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal); margin-bottom: 10px; }
-  .card .title { font-size: 18px; line-height: 1.3; font-weight: 600; margin-bottom: 10px; }
-  .card .info { font: 13.5px/1.4 var(--sans); color: var(--muted); margin-top: auto; padding-top: 8px; }
-
-  /* Practical */
-  dl.facts { display: grid; grid-template-columns: 150px 1fr; gap: 10px 20px; margin: 0; font: 16px/1.55 var(--sans); }
-  dl.facts dt { color: var(--muted); }
-  dl.facts dd { margin: 0; }
-
-  footer { margin-top: 64px; border-top: 1px solid var(--rule); }
-  footer .wrap { padding-top: 22px; padding-bottom: 40px; font: 14px/1.6 var(--sans); color: var(--muted); }
-
-  @media (max-width: 720px) {
-    body { font-size: 17px; }
-    .hero .wrap { padding-top: 40px; }
-    .days, .cards { grid-template-columns: 1fr; }
-    .slot { grid-template-columns: 92px 1fr; }
-    dl.facts { grid-template-columns: 1fr; gap: 2px 0; }
-    dl.facts dd { margin-bottom: 10px; }
+  @media (min-width: 1580px) {
+    .hero::before { background-size: 1580px auto; mask-image: linear-gradient(90deg, transparent, #000 20%, #000 88%, transparent); }
+  }
+  @media (max-width: 1000px) {
+    .wrap { width: 91%; }
+    .hero::before {
+      background-size: 104% auto;
+      background-position: left center;
+      mask-image: linear-gradient(transparent 8%, #000 22%, #000 76%, transparent 91%);
+    }
+    .meta { max-width: 50%; }
+    th, td { padding-inline: 16px; }
+    .split { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+    .split .lede { max-width: none; }
+    nav .wrap { column-gap: 18px; }
+  }
+  @media (max-width: 780px) {
+    .wrap { width: calc(100% - 40px); }
+    .hero::before { mask-image: linear-gradient(transparent 17%, #000 31%, #000 69%, transparent 83%); }
+    h1 { font-size: 7.15vw; }
+    .speakers { font-size: 18px; }
+    .meta { max-width: 36ch; font-size: 15px; }
+    nav { position: static; }
+    nav .wrap { padding-block: 14px; gap: 7px 16px; }
+    nav a { font-size: 14px; }
+    nav .long { display: none; }
+    main section { scroll-margin-top: 0; }
+    .schedule-heading { margin-bottom: 20px; }
+    table, tbody, tr, tbody th, td { display: block; }
+    thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    tbody tr { border: 1px solid #dedfe2; }
+    tbody tr + tr { margin-top: 16px; }
+    tbody th:first-child { width: 100%; padding: 12px 14px; border: 0; border-bottom: 2px solid var(--rule); }
+    tbody th span { display: inline; margin-left: 4px; }
+    td { padding: 15px 14px; border: 0; display: grid; grid-template-columns: 86px minmax(0, 1fr); gap: 0 10px; }
+    td + td { border-top: 1px solid #dedfe2; }
+    td > * { grid-column: 2; }
+    .time { grid-column: 1; display: block; font-size: 14px; font-weight: 500; color: var(--accent); line-height: 1.7; }
+    .facts { grid-template-columns: 1fr; gap: 2px; }
+    .facts dd + dt { margin-top: 12px; }
+  }
+  @media (max-width: 640px) {
+    nav .wrap { display: grid; grid-template-columns: auto auto auto; justify-content: space-between; gap: 10px 6px; }
+    nav a { font-size: clamp(12px, 3.5vw, 15px); }
+    nav .external { margin-left: 0; }
+    .hero::before {
+      background-size: auto max(195px, 40vw);
+      background-position: right bottom;
+      mask-image: linear-gradient(transparent calc(100% - max(195px, 40vw)), #000 calc(100% - max(155px, 33vw)));
+    }
+    .hero .wrap { padding-block: 35px max(160px, 32vw); }
+    .speakers { font-size: 16px; }
+    h1 { margin-bottom: 17px; font-size: 10.6vw; }
+    .meta { margin-top: 15px; }
+    h3 { font-size: 18px; }
+    .card .title { font-size: 16px; }
   }
 </style>
 </head>
@@ -110,129 +177,188 @@
 
 <header class="hero">
   <div class="wrap">
-    <p class="kicker">BGSMath course · CRM Barcelona</p>
-    <h1>Mathematics in the Age of AI</h1>
-    <p class="meta"><strong>17, 18, 21 and 22 December 2026</strong> · Auditorium, Centre de Recerca Matemàtica, Bellaterra (Barcelona)</p>
-    <ul class="people">
-      <li><span class="name">Joan Bruna</span><span class="aff">Courant Institute and Center for Data Science, NYU</span></li>
-      <li><span class="name">Jaume de Dios Pont</span><span class="aff">Center for Data Science, NYU</span></li>
-    </ul>
-    <svg class="art" viewBox="0 0 880 120" role="img" aria-label="Particles transported from a simple distribution to a structured one">
-      <defs>
-        <radialGradient id="g0" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#0f766e" stop-opacity="0.30"/><stop offset="1" stop-color="#0f766e" stop-opacity="0.04"/></radialGradient>
-      </defs>
-      <ellipse cx="80" cy="60" rx="62" ry="50" fill="url(#g0)"/>
-      <path d="M720 22 C 760 6, 800 30, 790 52 C 830 50, 860 70, 832 88 C 812 104, 790 92, 772 104 C 742 118, 716 96, 728 76 C 696 72, 690 44, 720 22 Z" fill="#5b3a8e" fill-opacity="0.12"/>
-      <g fill="none" stroke-width="1.3" stroke-dasharray="3 5" stroke-linecap="round">
-        <path d="M60 34 C 260 8, 520 24, 748 32" stroke="#0f766e" stroke-opacity="0.7"/>
-        <path d="M96 48 C 300 40, 540 62, 812 62" stroke="#0f766e" stroke-opacity="0.6"/>
-        <path d="M70 66 C 280 70, 520 96, 742 86" stroke="#5b3a8e" stroke-opacity="0.6"/>
-        <path d="M104 84 C 320 112, 560 108, 790 98" stroke="#5b3a8e" stroke-opacity="0.7"/>
-      </g>
-      <g fill="#0f766e"><circle cx="60" cy="34" r="4"/><circle cx="96" cy="48" r="4"/><circle cx="70" cy="66" r="4"/><circle cx="104" cy="84" r="4"/></g>
-      <g fill="#5b3a8e"><circle cx="748" cy="32" r="4"/><circle cx="812" cy="62" r="4"/><circle cx="742" cy="86" r="4"/><circle cx="790" cy="98" r="4"/></g>
-    </svg>
+    <h1>Mathematics<br>in the Age of AI</h1>
+    <p class="speakers">Joan Bruna <em>&amp;</em> Jaume de Dios Pont</p>
+    <p class="meta">
+      <strong>17, 18, 21 and 22 December 2026</strong>
+      Auditorium, Centre de Recerca Matemàtica, Bellaterra
+    </p>
   </div>
 </header>
 
-<nav class="toc" aria-label="Sections">
+<nav aria-label="Sections">
   <div class="wrap">
     <a href="#schedule">Schedule</a>
-    <a href="#syllabus">Syllabus</a>
+    <a href="#about">About<span class="long"> the course</span></a>
+    <a href="#syllabus">Blocks</a>
     <a href="#materials">Notes and slides</a>
-    <a href="#practical">Practical information</a>
+    <a href="#practical">Practical info<span class="long">rmation</span></a>
+    <a class="external" href="https://www.crm.cat/mathematics-in-the-age-of-ai/">CRM<span class="long"> event page</span> ↗</a>
   </div>
 </nav>
 
 <main class="wrap">
-
-  <section id="about">
-    <p>A short course on recent interactions between mathematics and artificial intelligence: eight sessions of ninety minutes over four days, twelve hours in total.</p>
-    <p>Joan Bruna's lectures address the &lsquo;mathematics of AI&rsquo; direction, by following one central mathematical object, a transport equation for a probability measure. In Part&nbsp;I the measure lives on the parameters of a neural network, and the equation describes training. In Part&nbsp;II it lives on data space, and the equation describes generative models and sampling.</p>
-    <p>Jaume de Dios Pont's lectures focus on the other direction, &lsquo;AI for mathematics&rsquo;, by covering Lean fundamentals and hands-on practice, and then describing pre-training and post-training of large language models in the context of mathematical reasoning.</p>
-  </section>
-
   <section id="schedule">
-    <h2>Schedule</h2>
-    <p class="lede">Two sessions a day, 12:00–13:30 and 15:00–16:30.</p>
-    <div class="days">
-      <div class="day">
-        <h3>Thursday 17 December</h3>
-        <div class="slot"><div class="time">12:00–13:30</div><div><div class="who jd"><span class="dot"></span>Jaume de Dios Pont</div></div></div>
-        <div class="slot"><div class="time">15:00–16:30</div><div><div class="who jb"><span class="dot"></span>Joan Bruna</div><div class="what">Introduction; Part I, mean-field dynamics (1/2)</div></div></div>
-      </div>
-      <div class="day">
-        <h3>Friday 18 December</h3>
-        <div class="slot"><div class="time">12:00–13:30</div><div><div class="who jb"><span class="dot"></span>Joan Bruna</div><div class="what">Part I, mean-field dynamics (2/2)</div></div></div>
-        <div class="slot"><div class="time">15:00–16:30</div><div><div class="who jd"><span class="dot"></span>Jaume de Dios Pont</div></div></div>
-      </div>
-      <div class="day">
-        <h3>Monday 21 December</h3>
-        <div class="slot"><div class="time">12:00–13:30</div><div><div class="who jb"><span class="dot"></span>Joan Bruna</div><div class="what">Part II, generative modeling (1/2)</div></div></div>
-        <div class="slot"><div class="time">15:00–16:30</div><div><div class="who jd"><span class="dot"></span>Jaume de Dios Pont</div></div></div>
-      </div>
-      <div class="day">
-        <h3>Tuesday 22 December</h3>
-        <div class="slot"><div class="time">12:00–13:30</div><div><div class="who jd"><span class="dot"></span>Jaume de Dios Pont</div></div></div>
-        <div class="slot"><div class="time">15:00–16:30</div><div><div class="who jb"><span class="dot"></span>Joan Bruna</div><div class="what">Part II, generative modeling (2/2)</div></div></div>
-      </div>
+    <div class="schedule-heading">
+      <h2>Schedule</h2>
+      <p>All times are local to Barcelona (CET).</p>
     </div>
-    <p class="where">All sessions take place in the Auditorium of the Centre de Recerca Matemàtica.</p>
+    <table aria-label="Course schedule">
+      <thead>
+        <tr>
+          <th scope="col">December 2026</th>
+          <th scope="col">12:00–13:30</th>
+          <th scope="col">15:00–16:30</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Thursday <span>17 December</span></th>
+          <td>
+            <span class="time">12:00–13:30</span>
+            <strong>Theoretical foundations of Lean</strong>
+            <span class="lecturer">Jaume de Dios Pont</span>
+          </td>
+          <td>
+            <span class="time">15:00–16:30</span>
+            <strong>Introduction; Part I, mean-field dynamics (1/2)</strong>
+            <span class="lecturer">Joan Bruna</span>
+          </td>
+        </tr>
+        <tr>
+          <th scope="row">Friday <span>18 December</span></th>
+          <td>
+            <span class="time">12:00–13:30</span>
+            <strong>Part I, mean-field dynamics (2/2)</strong>
+            <span class="lecturer">Joan Bruna</span>
+          </td>
+          <td>
+            <span class="time">15:00–16:30</span>
+            <strong>Hands-on Lean</strong>
+            <span class="lecturer">Jaume de Dios Pont</span>
+            <span class="bring">Laptop recommended.</span>
+          </td>
+        </tr>
+        <tr>
+          <th scope="row">Monday <span>21 December</span></th>
+          <td>
+            <span class="time">12:00–13:30</span>
+            <strong>Part II, generative modeling (1/2)</strong>
+            <span class="lecturer">Joan Bruna</span>
+          </td>
+          <td>
+            <span class="time">15:00–16:30</span>
+            <strong>Introduction to Language Models</strong>
+            <span class="lecturer">Jaume de Dios Pont</span>
+          </td>
+        </tr>
+        <tr>
+          <th scope="row">Tuesday <span>22 December</span></th>
+          <td>
+            <span class="time">12:00–13:30</span>
+            <strong>How are Language Models post-trained?</strong>
+            <span class="lecturer">Jaume de Dios Pont</span>
+          </td>
+          <td>
+            <span class="time">15:00–16:30</span>
+            <strong>Part II, generative modeling (2/2)</strong>
+            <span class="lecturer">Joan Bruna</span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
   </section>
 
-  <section id="syllabus">
-    <h2>Syllabus</h2>
-    <p class="lede">Joan Bruna's lectures follow the sections of the lecture notes.</p>
-
-    <div class="part">
-      <h3>Introduction: Mathematics of AI, a multiresolution tour</h3>
-      <p class="sub">Slides · Thursday 17 December</p>
+  <section id="about" class="split">
+    <div>
+      <h2>About the course</h2>
+      <p class="lede">Eight 90-minute sessions over four days, twelve hours in total.</p>
     </div>
-
-    <div class="part">
-      <h3>Part I: Mean-field dynamics of shallow neural networks and their finite-width fluctuations</h3>
-      <p class="sub">Thursday 17 and Friday 18 December</p>
-      <ol>
-        <li>Feature learning</li>
-        <li>Supervised learning with shallow neural networks</li>
-        <li>Gradient descent: from particles to measures (Lagrangian and Eulerian views)</li>
-        <li>The mean-field limit and global convergence</li>
-        <li>Finite-width fluctuations: propagation of chaos beyond Grönwall, polynomial horizons, and uniform in time</li>
-        <li>Beyond shallow networks, and outlook</li>
-      </ol>
-    </div>
-
-    <div class="part p2">
-      <h3>Part II: Generative modeling and sampling in high dimension</h3>
-      <p class="sub">Monday 21 and Tuesday 22 December</p>
-      <ol>
-        <li>Introduction: generative modeling and sampling</li>
-        <li>Sampling at equilibrium: the Langevin diffusion</li>
-        <li>Markov semigroups and Kolmogorov equations</li>
-        <li>Convergence: Langevin as a Wasserstein gradient flow</li>
-        <li>Towards non-equilibrium sampling with generative models</li>
-        <li>Tweedie's formula and the denoising perspective</li>
-        <li>Stability: from score errors to sampling errors</li>
-        <li>From diffusions to stochastic interpolants and flow matching</li>
-        <li>Barron optimal transport: which paths are cheap for neural networks?</li>
-        <li>Final remarks: it is all about the semigroup (and Bayes' rule)</li>
-        <li>Outlook: recent progress and open questions</li>
-      </ol>
-    </div>
-
-    <div class="part p3">
-      <h3>AI for mathematics</h3>
-      <p class="sub">Jaume de Dios Pont · Thursday 17 to Tuesday 22 December</p>
-      <ol>
-        <li>Lean fundamentals and hands-on practice</li>
-        <li>Pre-training and post-training of large language models for mathematical reasoning</li>
-      </ol>
+    <div class="overview">
+      <h3>Mathematics of AI with Joan Bruna</h3>
+      <p class="sub">Courant Institute and Center for Data Science, NYU</p>
+      <p>Joan Bruna’s lectures follow one central mathematical object, a transport equation for a probability measure. In Part&nbsp;I the measure lives on the parameters of a neural network, and the equation describes training. In Part&nbsp;II it lives on data space, and the equation describes generative models and sampling.</p>
+      <h3>AI for mathematics with Jaume de Dios Pont</h3>
+      <p class="sub">Center for Data Science, NYU</p>
+      <p>Jaume de Dios Pont’s lectures cover the theoretical foundations of Lean and hands-on practice, then introduce language models and explain how they are post-trained for mathematical reasoning.</p>
     </div>
   </section>
 
-  <section id="materials">
-    <h2>Notes and slides</h2>
-    <p class="lede">PDF files. The notes may be updated during the course.</p>
+  <section id="syllabus" class="split">
+    <h2>Course blocks</h2>
+    <div>
+      <div class="part">
+        <p class="tag">Block I · Mathematics of AI</p>
+        <h3>Mean-field dynamics of shallow neural networks and their finite-width fluctuations</h3>
+        <p class="sub">Joan Bruna · Thursday 17 and Friday 18 December</p>
+        <p class="sub">Opening slides · <a href="materials/introduction-slides.pdf">Mathematics of AI: a multiresolution tour</a></p>
+        <ol>
+          <li>Feature learning</li>
+          <li>Supervised learning with shallow neural networks</li>
+          <li>Gradient descent: from particles to measures (Lagrangian and Eulerian views)</li>
+          <li>The mean-field limit and global convergence</li>
+          <li>Finite-width fluctuations: propagation of chaos beyond Grönwall, polynomial horizons, and uniform in time</li>
+          <li>Beyond shallow networks, and outlook</li>
+        </ol>
+      </div>
+
+      <div class="part">
+        <p class="tag">Block II · Mathematics of AI</p>
+        <h3>Generative modeling and sampling in high dimension</h3>
+        <p class="sub">Joan Bruna · Monday 21 and Tuesday 22 December</p>
+        <ol>
+          <li>Introduction: generative modeling and sampling</li>
+          <li>Sampling at equilibrium: the Langevin diffusion</li>
+          <li>Markov semigroups and Kolmogorov equations</li>
+          <li>Convergence: Langevin as a Wasserstein gradient flow</li>
+          <li>Towards non-equilibrium sampling with generative models</li>
+          <li>Tweedie's formula and the denoising perspective</li>
+          <li>Stability: from score errors to sampling errors</li>
+          <li>From diffusions to stochastic interpolants and flow matching</li>
+          <li>Barron optimal transport: which paths are cheap for neural networks?</li>
+          <li>Final remarks: it is all about the semigroup (and Bayes' rule)</li>
+          <li>Outlook: recent progress and open questions</li>
+        </ol>
+      </div>
+
+      <div class="part">
+        <p class="tag">Block III · AI for mathematics</p>
+        <h3>Lean</h3>
+        <p class="sub">Jaume de Dios Pont · Thursday 17 and Friday 18 December</p>
+        <h4>Theoretical foundations of Lean</h4>
+        <ol>
+          <li>What is a formal proof?</li>
+          <li>A little history of mathematical foundations</li>
+          <li>Dependent type theory and the Calculus of Inductive Constructions</li>
+          <li>The elaborator, tactics, proof terms and kernel</li>
+          <li>Axioms, trust and independent verification</li>
+          <li>How Mathlib organizes mathematical knowledge</li>
+        </ol>
+        <h4>Hands-on Lean</h4>
+        <ol>
+          <li>Reading Lean as a mathematical language</li>
+          <li>Structures, typeclasses, coercions and notation</li>
+          <li>Practical steps to formalize your own paper</li>
+          <li>Organizing and supervising the formalization of a research result</li>
+          <li>Reviewing an AI-generated formalization</li>
+        </ol>
+      </div>
+
+      <div class="part">
+        <p class="tag">Block IV · AI for mathematics</p>
+        <h3>Language models</h3>
+        <p class="sub">Jaume de Dios Pont · Monday 21 and Tuesday 22 December</p>
+        <h4>Part I · Introduction to Language Models</h4>
+        <h4>Part II · How are Language Models post-trained?</h4>
+      </div>
+    </div>
+  </section>
+
+  <section id="materials" class="split">
+    <div>
+      <h2>Notes and slides</h2>
+      <p class="lede">PDF files. The notes may be updated during the course.</p>
+    </div>
     <div class="cards">
       <a class="card" href="materials/introduction-slides.pdf">
         <span class="tag">Introduction</span>
@@ -252,22 +378,22 @@
     </div>
   </section>
 
-  <section id="practical">
+  <section id="practical" class="split">
     <h2>Practical information</h2>
     <dl class="facts">
       <dt>Dates</dt><dd>17, 18, 21 and 22 December 2026</dd>
       <dt>Times</dt><dd>12:00–13:30 and 15:00–16:30</dd>
       <dt>Venue</dt><dd>Auditorium, Centre de Recerca Matemàtica, Edifici C, Campus de Bellaterra, 08193 Bellaterra, Barcelona</dd>
       <dt>Organized by</dt><dd>Centre de Recerca Matemàtica (CRM), as a course of the Barcelona Graduate School of Mathematics (BGSMath)</dd>
-      <dt>Registration</dt><dd>Through the <a href="https://www.crm.cat/mathematics-in-the-age-of-ai/">course page at CRM</a>, which also lists practical details and contacts</dd>
+      <dt>Registration</dt><dd>Through the <a href="https://www.crm.cat/mathematics-in-the-age-of-ai/">course page at CRM</a></dd>
     </dl>
   </section>
-
 </main>
 
 <footer>
   <div class="wrap">
-    Mathematics in the Age of AI · Centre de Recerca Matemàtica, December 2026 · <a href="https://www.crm.cat/mathematics-in-the-age-of-ai/">Course page at CRM</a>
+    <span>Mathematics in the Age of AI · December 2026</span>
+    <a href="https://www.crm.cat/mathematics-in-the-age-of-ai/">Centre de Recerca Matemàtica ↗</a>
   </div>
 </footer>
 
