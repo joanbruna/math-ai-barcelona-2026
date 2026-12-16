@@ -72,7 +72,7 @@
 
   /* Syllabus */
   .part { border-left: 3px solid var(--teal); padding: 2px 0 2px 22px; margin: 0 0 34px; }
-  .part.p2 { border-left-color: var(--purple); }
+  .part.p3 { border-left-color: var(--purple); }
   .part h3 { font-size: 21px; font-weight: 600; margin: 0 0 2px; line-height: 1.3; }
   .part .sub { font: 14.5px/1.5 var(--sans); color: var(--muted); margin: 0 0 12px; }
   .part ol { margin: 0; padding-left: 1.4em; }
@@ -85,7 +85,6 @@
   a.card { display: flex; flex-direction: column; text-decoration: none; color: var(--ink); background: #fff; border: 1px solid var(--rule); border-radius: 10px; padding: 18px 18px 16px; transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s; }
   a.card:hover { border-color: var(--teal); transform: translateY(-2px); box-shadow: 0 6px 18px rgba(29, 33, 38, 0.07); color: var(--ink); }
   .card .tag { font: 600 12px/1 var(--sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal); margin-bottom: 10px; }
-  .card.p2 .tag { color: var(--purple); }
   .card .title { font-size: 18px; line-height: 1.3; font-weight: 600; margin-bottom: 10px; }
   .card .info { font: 13.5px/1.4 var(--sans); color: var(--muted); margin-top: auto; padding-top: 8px; }
 
@@ -149,7 +148,8 @@
 
   <section id="about">
     <p>A short course on recent interactions between mathematics and artificial intelligence: eight sessions of ninety minutes over four days, twelve hours in total.</p>
-    <p>Joan Bruna's lectures follow one mathematical object, a transport equation for a probability measure. In Part&nbsp;I the measure lives on the parameters of a neural network, and the equation describes training. In Part&nbsp;II it lives on data space, and the equation describes generative models and sampling.</p>
+    <p>Joan Bruna's lectures address the &lsquo;mathematics of AI&rsquo; direction, by following one central mathematical object, a transport equation for a probability measure. In Part&nbsp;I the measure lives on the parameters of a neural network, and the equation describes training. In Part&nbsp;II it lives on data space, and the equation describes generative models and sampling.</p>
+    <p>Jaume de Dios Pont's lectures focus on the other direction, &lsquo;AI for mathematics&rsquo;, by covering Lean fundamentals and hands-on practice, and then describing pre-training and post-training of large language models in the context of mathematical reasoning.</p>
   </section>
 
   <section id="schedule">
@@ -182,7 +182,7 @@
 
   <section id="syllabus">
     <h2>Syllabus</h2>
-    <p class="lede">Joan Bruna's lectures, with the sections of the lecture notes.</p>
+    <p class="lede">Joan Bruna's lectures follow the sections of the lecture notes.</p>
 
     <div class="part">
       <h3>Introduction: Mathematics of AI, a multiresolution tour</h3>
@@ -220,7 +220,14 @@
       </ol>
     </div>
 
-    <p class="note">The topics of Jaume de Dios Pont's sessions will be posted here.</p>
+    <div class="part p3">
+      <h3>AI for mathematics</h3>
+      <p class="sub">Jaume de Dios Pont · Thursday 17 to Tuesday 22 December</p>
+      <ol>
+        <li>Lean fundamentals and hands-on practice</li>
+        <li>Pre-training and post-training of large language models for mathematical reasoning</li>
+      </ol>
+    </div>
   </section>
 
   <section id="materials">
