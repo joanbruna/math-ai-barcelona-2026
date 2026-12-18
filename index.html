@@ -178,6 +178,16 @@
   .part .sub + .sub { margin-top: 2px; }
   .part h4 { margin-top: 18px; }
   .part h4 + ol { margin-top: 4px; }
+  .part ul { margin: 4px 0 0; padding-left: 1.4em; }
+  .part h4 span { font-size: 17px; font-weight: 400; }
+  .sandbox-guide { margin: 12px 0 0; border-top: 1px solid var(--rule); padding-top: 12px; }
+  .sandbox-guide summary { cursor: pointer; font: 700 18px/1.4 var(--sans); }
+  .sandbox-guide p { margin-top: 12px; }
+  .sandbox-guide code { font: 0.85em/1.5 ui-monospace, Menlo, Consolas, monospace; }
+  .sandbox-guide a, .sandbox-guide code { overflow-wrap: anywhere; }
+  .sandbox-guide li code { display: block; margin: 3px 0 8px; }
+  .sandbox-guide pre { max-width: 100%; margin: 6px 0 12px; padding: 8px 12px; background: var(--paper); overflow-x: auto; }
+  .sandbox-guide pre code { display: block; font-size: clamp(13px, 3.4vw, 16px); line-height: 1.65; }
   .part h4 + h4 { margin-top: 6px; }
   .part ol { margin: 12px 0 0; padding-left: 1.4em; }
   .part li { padding-left: 4px; margin-block: 2px; }
@@ -324,7 +334,7 @@
           </td>
           <td>
             <span class="time">15:00–16:30</span>
-            <strong>Hands-on Lean</strong>
+            <strong>Hands-on Lean · <a href="#lean-links">Links for today</a></strong>
             <span class="lecturer">Jaume de Dios Pont</span>
             <span class="bring">Laptop recommended.</span>
           </td>
@@ -422,14 +432,64 @@
           <li>Axioms, trust and independent verification</li>
           <li>How is Lean mathematical knowledge organized?</li>
         </ol>
-        <h4>Hands-on Lean</h4>
+        <h4>Hands-on Lean · <a href="materials/lean-lecture-2-slides.pdf">Slides</a></h4>
         <ol>
-          <li>Reading Lean as a mathematical language</li>
-          <li>Structures, typeclasses, coercions and notation</li>
-          <li>Practical steps to formalize your own paper</li>
-          <li>Organizing and supervising the formalization of a research result</li>
-          <li>Reviewing an AI-generated formalization</li>
+          <li>What’s your goal when using Lean?</li>
+          <li>How do I play with Lean?</li>
+          <li>How do my agents play with Lean?</li>
+          <li>Hands-on Lean · Continuity at a point, structures, the sharp bits of Lean and typeclasses</li>
+          <li>Publishing your Lean</li>
+          <li>Where do I source my Lean from?</li>
         </ol>
+        <h4 id="lean-links">Links for today</h4>
+        <ul>
+          <li><a href="https://adam.math.hhu.de/">Lean Game Server</a></li>
+          <li><a href="https://live.lean-lang.org/">Live Lean</a></li>
+          <li><a href="https://lean-lang.org/install/">VS Code with Lean</a></li>
+          <li><a href="https://github.com/">GitHub</a></li>
+          <li><a href="https://github.com/jaumededios/sharp_smoothing/tree/main/blueprint">Example blueprint</a></li>
+          <li><a href="https://palomar-registry.org/">Palomar</a></li>
+          <li>Today’s example (<a href="https://live.lean-lang.org/#project=MathlibDemo&amp;codez=JYWwDg9gTgLgBAWQIYwBYBtgCMBQOC0%2BcAEkgHYAmAzvhGXADICm5cA7XAMIBKCcAQkigBjJujpJ2cAIwAOOABEmokFiZQ4AJgAMmgGx4ySEEypgkogUNHijeQg8dPnL126cEi0gHRc6MYDIAV2AYAE84FEi4SED4cgo4YQhwCCpQ4DpPdxzcvPw8CiYAMyT%2FQKCIIKoAfSiAClKALjhAXEI4QCTCNoBKOHqADzgW1t6WgAUoCDAhgF4cODgqaCgwvABiYVRlAGsysgDgqtqUHA2t4V3k%2FYqjuvhGoPpBmYA%2BOH7e7Tw0JmgmED2B0q1TuNWS4D6pQA5kM2p0en1BsNuvMFn1UM1ATcQVFSh90TCWlcgbcojDGu9uqNUQtidjjvcYYAMIjgxV6SJmcCwqwWSygK3WYCgcUi%2FUyICoWMOOJgYJSYHs%2BSVyocni0vgAgklUOQoUw4BBSsloBRAihTNkVVacngqDAoEFhDAglB9ZwdWQ9QB5YqcCAms0wUyQuCEuFdEawiZTOAAdy2rtRxWgsaEiVhgAAid4AGilwIZrPeqKwFm2qagiRaWbCubp0oLMJ5cEeFAgaIWVZzoZD%2BM5%2FVRrtb7czcBrhfqjd6nNWOCoygCWQAbkJgEgsOh9RSw%2B0I716qhYe7dUwfX6A0Yg5LoSjTpsdnBUN5k1ByxRb%2Bddo%2BWxB3%2Fev5Q2wAZm%2BLY%2FgBKhUzAOVz3NSV6mmFoj09E9fX9CtA2Da8hhpLgPW9VCYMvbtSnjdQmCTFM0w7TkwG8EsLlfYtS1fWYYifSiK1Rb9hyaTk%2BQFBZBzbdteMWZYZx%2BMCynAaD0IvYN6iCOBF1hHcehw%2BDDzwlCzzk2DCyhPcAEctOPU80NNeTJSUxdqXbJD8N0yz9MUuAWTZPpmWU3pSMTBZnxY1jiked44FePNSVlcFplKJTBng9iXyo%2FF6iMxKWIpD4UQWeiyyo0TgvoCJwrrfNQWi5TuwiVK6OYqiwj3WjcoylSGuy5sANY7kcLiSYi3bTZj27eoVNczKqSnfq0RfOAAG00u%2FXNaO%2FABdAcmCHUTuvbXq2ybWltObEMJz6VqJrC0ccJm2baKE3M0qEtbfwuXCzIIvSiOhZ7dmIFJfhAaAwAPdpWhwJhKEVa0odcNVAN8AAVLZFh1KBpiwUJJUNRgWDIS1ofxwh1iYZd0D6QC4AAei0WFAFRCFE1mJpBSfqTQ4CIcmWjp05GeZ8mqe0WFACxCG85ydTJcamcHEBYKgXSYRHfhWOBuBYUmADFgHQIMoBwSX6CoZIwA2uB4amCBxChGcmH6YwwA3dFYQAGrgABJfYmChKA13th4nlUsK3nSP2qay7D23qQBqIlC4ZcyD0KQ8mgXeNROIPa99AahbEoH0KbPTWFTYN1lVPPaZqNJgQuYFizQBW4FU3MBYAHjgOuukAYCJlcAAIJ67gLNuDgQBTIi77McIAH0j0LAjZ7hvG8bhY6nwYE7ZuBAAHgUe4Gbmvc9KfPgELphi%2Fd0uM%2BKTXtclcYK9mVF4fB6gYDbX3lf98Ko8GKf8BnueF%2BDykcJQKbaY9RACsG4AXZ2143nvpDAmBM1QABYEZhCNsIdASAqBzioHjWBUN1h3heizWmvRAAmRHAYCZx7yEORHAUh5CqBhH2AeBgABROANNTj0MYYwVhoMcBFFKIEYQrp0GBHJIARuBYTw2QUwXos0WFwDEStEMLQJFdDEaMOA0ZK6oizIMCIKjcyDFIRELoeIaGFhnBQl6gjhFByhN9OANiZaiLYZCEKzw3iDAANQyHpvg3YTiRGejhM%2FDxoUfHSBvJJV0AJAl2LlBCeoEiWhSKNrI%2BRiiQxhlUQo9qCx9yYjiS4iRHl9xhiKcEiRhkw5ogqTCCRJ13KjE5NtRx%2Bw%2Bp6IfP0JsOpFz6gPC0MxpDSj6M5BiUKERUDdNRNbCw8BUDkjxHuEZvRUB4FmeAH2ySTbSNkRMRWRQNCZIGKOOAAAvWE6iNJTP0aFYxe5UBhAuS0CIpCzkaKMecm%2BCwNw1HtOQSUNyHxPMVIgJAUIQBIFjv8YAnsqhgFzADMgEBgAUFzHCoICLpIgCCDAFAwA%2BmhkmJi2085xY4GXMKb2m4ADikjdlzT9CAEANLiXTBpUok5ERnlwBpTeNYnC0CICCKTGlDjBgACpLocIYUKgAyjCjF7KHE4ozugpYwgJnnPWIKg8CA6AosSGKqxuw6BMBqKqosMquGsvhbyhxgRFwWpFWCcgNgrUCtlQeJlLK2X2pNXAVVCSAR6PWRDMGlArAiDEBIHAQA">live-lean</a>/<a href="materials/HandsOnLean.lean" download>download</a>)</li>
+        </ul>
+        <h4>Tools / standards <span>(This will most likely be accessed by your agent)</span></h4>
+        <ul>
+          <li><a href="https://github.com/tmux/tmux/wiki/Getting-Started">tmux</a></li>
+          <li><a href="https://docs.docker.com/sandboxes-cli/get-started/">Docker Sandboxes</a></li>
+          <li><a href="https://github.com/PalomarRegistry/PalomarTemplate/blob/main/formalization.yaml">formalization.yaml</a></li>
+          <li><a href="https://github.com/scottnarmstrong/drift-lean">Comparator</a></li>
+          <li><a href="https://github.com/scottnarmstrong/LeanAutoformalizationSkills">Scott Armstrong’s Lean autoformalization skills</a></li>
+        </ul>
+        <details id="docker-sandboxes" class="sandbox-guide">
+          <summary>Docker Sandboxes · Installation and commands</summary>
+          <p><strong>Option A. Ask your agent.</strong></p>
+          <p>“Install Docker Sandboxes (<code>sbx</code>) on my computer and check that it works.”</p>
+          <p><strong>Option B. Install it yourself.</strong></p>
+          <p>Choose your operating system and follow <a href="https://docs.docker.com/sandboxes-cli/install/">Docker’s installation guide</a>.</p>
+          <ul>
+            <li><strong>macOS</strong> (Apple silicon, macOS 14 or later). Use Homebrew.
+              <code>brew install docker/tap/sbx</code></li>
+            <li><strong>Windows 11</strong> (x64). Enable Windows Hypervisor Platform, then open PowerShell.
+              <code>winget install -h Docker.sbx</code></li>
+            <li><strong>Ubuntu</strong> (24.04 or later). Check that you have access to KVM and add <a href="https://docs.docker.com/engine/install/ubuntu/#install-using-the-apt-repository">Docker’s apt repository</a>.
+              <code>sudo apt install docker-sbx</code></li>
+          </ul>
+          <p><strong>First time.</strong> Run each command separately. Sign in to Docker, then to OpenAI in the browser.</p>
+          <pre><code>sbx version
+sbx login
+sbx secret set openai --oauth</code></pre>
+          <p><strong>Create a sandbox.</strong> For an empty workspace, run</p>
+          <pre><code>sbx create --name lean-demo codex</code></pre>
+          <p>To share a folder, create <code>lean-project</code> and pass its path to Docker. Codex can read and edit files in that folder. Skip the first command if the folder already exists.</p>
+          <pre><code>mkdir lean-project
+sbx create --name lean-shared codex ./lean-project</code></pre>
+          <p>If Docker asks for a network policy, Balanced allows common development services across all local sandboxes.</p>
+          <p><strong>Start Codex.</strong> List your sandboxes, then open the one you created. For the shared folder, replace <code>lean-demo</code> with <code>lean-shared</code> in the commands below.</p>
+          <pre><code>sbx ls
+sbx run --name lean-demo</code></pre>
+          <p><strong>Stop.</strong> Exit Codex with <code>/quit</code>, then run this in your terminal.</p>
+          <pre><code>sbx stop lean-demo</code></pre>
+          <p>To resume, run <code>sbx run --name lean-demo</code> again. <a href="https://docs.docker.com/sandboxes-cli/agents/codex/">Codex setup guide</a></p>
+        </details>
       </div>
 
       <div class="part">
@@ -465,6 +525,11 @@
         <span class="tag">Lean · Lecture 1</span>
         <span class="title">Theoretical foundations of Lean</span>
         <span class="info" data-info="lean1">Slides · 29 pages · 16.6 MB</span>
+      </a>
+      <a class="card" href="materials/lean-lecture-2-slides.pdf">
+        <span class="tag">Lean · Lecture 2</span>
+        <span class="title">Hands-on Lean</span>
+        <span class="info" data-info="lean2">Slides · 38 pages · 10.5 MB</span>
       </a>
     </div>
   </section>
